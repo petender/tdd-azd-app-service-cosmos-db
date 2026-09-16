@@ -1,0 +1,8 @@
+@page
+@model HealthcareOperations.Web.Pages.Appointments.DetailsModel
+@{ ViewData["Title"] = "Appointment workflow"; }
+<a class="back-link" asp-page="Index" asp-route-clinicId="@Model.Appointment.ClinicId">← Appointments</a>
+<section class="page-heading detail-heading"><div><p class="eyebrow">Appointment workflow</p><h1>@Model.Patient.DisplayAlias</h1><p class="subtitle">@Model.Appointment.ScheduledAt.ToString("dddd, dd MMMM · HH:mm") UTC</p></div><span class="status status-@Model.Appointment.Status.ToLowerInvariant().Replace(" ", "-")">@Model.Appointment.Status</span></section>
+@if (TempData["StatusMessage"] is string message) { <div class="success-message" role="status">@message</div> }
+<div class="detail-layout"><dl class="detail-grid"><div><dt>Visit type</dt><dd>@Model.Appointment.VisitType</dd></div><div><dt>Channel</dt><dd>@Model.Appointment.Channel</dd></div><div><dt>Clinician</dt><dd>@Model.Doctor.DisplayName</dd></div><div><dt>Clinic partition</dt><dd>@Model.Appointment.ClinicId</dd></div></dl>
+<form method="post" class="status-form"><p class="eyebrow">Update flow</p><h2>Appointment status</h2><label asp-for="Status">Current stage</label><select asp-for="Status" asp-items="@(new SelectList(HealthcareOperations.Web.Pages.Appointments.DetailsModel.AllowedStatuses))"></select><span asp-validation-for="Status"></span><button type="submit">Save status</button><p>Operational state only. No clinical details are captured.</p></form></div>

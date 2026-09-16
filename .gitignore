@@ -1,0 +1,11 @@
+.azure/
+.env
+.env.*
+**/bin/
+**/obj/
+**/publish/
+applogs/
+**/__pycache__/
+*.py[cod]
+*.zip
+infra/main.json

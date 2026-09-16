@@ -1,0 +1,6 @@
+@page
+@model HealthcareOperations.Web.Pages.Doctors.DetailsModel
+@{ ViewData["Title"] = Model.Doctor.DisplayName; }
+<a class="back-link" asp-page="Index" asp-route-clinicId="@Model.Doctor.ClinicId">← Clinician directory</a>
+<section class="page-heading detail-heading"><div><p class="eyebrow">Clinician profile</p><h1>@Model.Doctor.DisplayName</h1><p class="subtitle">Synthetic workforce record · @Model.Doctor.ClinicId</p></div><span class="availability">@Model.Doctor.Availability</span></section>
+<dl class="detail-grid"><div><dt>Specialty</dt><dd>@Model.Doctor.Specialty</dd></div><div><dt>Care team</dt><dd>@Model.Doctor.CareTeam</dd></div><div><dt>Availability</dt><dd>@Model.Doctor.Availability</dd></div><div><dt>Record class</dt><dd>Synthetic clinician</dd></div></dl>

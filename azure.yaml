@@ -1,0 +1,11 @@
+name: tdd-azd-app-service-cosmos-db
+metadata:
+  template: tddazd-app-service-cosmos-db@1.0.0
+infra:
+  provider: bicep
+  path: ./infra
+services:
+  web:
+    project: ./src/HealthcareOperations.Web
+    language: dotnet
+    host: appservice

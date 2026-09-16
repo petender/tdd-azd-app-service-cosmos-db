@@ -1,0 +1,42 @@
+﻿@page
+@model IndexModel
+@{
+    ViewData["Title"] = "Command center";
+    var checkedIn = Model.Appointments.Count(appointment => appointment.Status == "Checked in");
+    var scheduled = Model.Appointments.Count(appointment => appointment.Status == "Scheduled");
+}
+
+<section class="page-heading">
+    <div><p class="eyebrow">Clinic operations / @Model.ClinicId.Replace("clinic-", string.Empty)</p><h1>Today at a glance</h1><p class="subtitle">Care coordination signals from one fictional clinic partition.</p></div>
+    <form method="get" class="clinic-switcher"><label for="clinicId">Clinic</label><select id="clinicId" name="clinicId" onchange="this.form.submit()">@foreach (var clinic in Model.ClinicIds) { <option value="@clinic" selected="@(clinic == Model.ClinicId)">@clinic.Replace("clinic-", string.Empty)</option> }</select></form>
+</section>
+@if (Model.Doctors.Count + Model.Patients.Count + Model.Appointments.Count == 0)
+{
+    <section class="empty-state"><p class="eyebrow">Data connection required</p><h2>No synthetic records are available</h2><p>Configure the Cosmos DB endpoint and Azure identity, then restart to initialize the demo dataset.</p></section>
+}
+else
+{
+    <section class="metrics" aria-label="Clinic metrics">
+        <div class="metric metric-patients"><span>Care roster</span><strong>@Model.Patients.Count</strong><small>active synthetic records</small></div>
+        <div class="metric metric-scheduled"><span>Scheduled</span><strong>@scheduled</strong><small>upcoming appointments</small></div>
+        <div class="metric metric-arrivals"><span>Arrived</span><strong>@checkedIn</strong><small>checked in now</small></div>
+        <div class="metric metric-clinicians"><span>Clinicians</span><strong>@Model.Doctors.Count</strong><small>across care teams</small></div>
+    </section>
+    <section class="dashboard-grid">
+        <article class="panel"><header class="panel-header"><div><p class="eyebrow">Flow board</p><h2>Upcoming appointments</h2></div><a asp-page="/Appointments/Index" asp-route-clinicId="@Model.ClinicId">View schedule</a></header><div class="flow-list">
+        @foreach (var appointment in Model.Appointments.OrderBy(item => item.ScheduledAt).Take(6))
+        {
+            var patient = Model.Patients.FirstOrDefault(item => item.Id == appointment.PatientId);
+            var doctor = Model.Doctors.FirstOrDefault(item => item.Id == appointment.DoctorId);
+            <a class="flow-item" asp-page="/Appointments/Details" asp-route-id="@appointment.Id" asp-route-clinicId="@appointment.ClinicId"><time>@appointment.ScheduledAt.ToString("HH:mm")</time><span><strong>@(patient?.DisplayAlias ?? "Synthetic record")</strong><small>@appointment.VisitType · @(doctor?.DisplayName ?? "Care team")</small></span><span class="status status-@appointment.Status.ToLowerInvariant().Replace(" ", "-")">@appointment.Status</span></a>
+        }
+        </div></article>
+        <article class="panel"><header class="panel-header"><div><p class="eyebrow">Care pathways</p><h2>Roster mix</h2></div><a asp-page="/Patients/Index" asp-route-clinicId="@Model.ClinicId">Open roster</a></header><div class="pathway-list">
+        @foreach (var pathway in Model.Patients.GroupBy(item => item.CarePathway).OrderByDescending(group => group.Count()))
+        {
+            var width = Model.Patients.Count == 0 ? 0 : pathway.Count() * 100 / Model.Patients.Count;
+            <div class="pathway-row"><span><strong>@pathway.Key</strong><small>@pathway.Count() records</small></span><div class="bar-track"><i style="width: @width%"></i></div></div>
+        }
+        </div></article>
+    </section>
+}

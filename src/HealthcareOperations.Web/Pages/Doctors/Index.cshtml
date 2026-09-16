@@ -1,0 +1,10 @@
+@page
+@model HealthcareOperations.Web.Pages.Doctors.IndexModel
+@{ ViewData["Title"] = "Clinicians"; }
+<section class="page-heading"><div><p class="eyebrow">Workforce / @Model.ClinicId</p><h1>Clinicians</h1><p class="subtitle">Fictional availability across demo care teams.</p></div></section>
+<section class="directory-grid">
+@foreach (var doctor in Model.Doctors)
+{
+    <a class="directory-item" asp-page="Details" asp-route-id="@doctor.Id" asp-route-clinicId="@doctor.ClinicId"><span class="avatar" aria-hidden="true">@string.Concat(doctor.DisplayName.Split(' ', StringSplitOptions.RemoveEmptyEntries).Take(2).Select(part => part[0]))</span><span><strong>@doctor.DisplayName</strong><small>@doctor.Specialty · @doctor.CareTeam</small></span><span class="availability">@doctor.Availability</span></a>
+}
+</section>

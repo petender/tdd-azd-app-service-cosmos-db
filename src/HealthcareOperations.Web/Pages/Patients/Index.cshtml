@@ -1,0 +1,10 @@
+@page
+@model HealthcareOperations.Web.Pages.Patients.IndexModel
+@{ ViewData["Title"] = "Care roster"; }
+<section class="page-heading"><div><p class="eyebrow">Coordination / @Model.ClinicId</p><h1>Care roster</h1><p class="subtitle">Operational aliases only. No diagnoses, notes, or personal identifiers.</p></div></section>
+<section class="panel table-wrap"><table><thead><tr><th>Record</th><th>Age band</th><th>Care pathway</th><th>Next review</th><th>Status</th></tr></thead><tbody>
+@foreach (var patient in Model.Patients.OrderBy(item => item.NextReviewDate))
+{
+    <tr><td><a asp-page="Details" asp-route-id="@patient.Id" asp-route-clinicId="@patient.ClinicId"><strong>@patient.DisplayAlias</strong><span>@patient.Id</span></a></td><td>@patient.AgeBand</td><td>@patient.CarePathway</td><td>@patient.NextReviewDate.ToString("dd MMM yyyy")</td><td><span class="status status-@patient.Status.ToLowerInvariant().Replace(" ", "-")">@patient.Status</span></td></tr>
+}
+</tbody></table></section>

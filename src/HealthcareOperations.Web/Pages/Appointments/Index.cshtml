@@ -1,0 +1,11 @@
+@page
+@model HealthcareOperations.Web.Pages.Appointments.IndexModel
+@{ ViewData["Title"] = "Appointments"; }
+<section class="page-heading"><div><p class="eyebrow">Flow board / @Model.ClinicId</p><h1>Appointments</h1><p class="subtitle">A bounded workflow for synthetic visit coordination.</p></div></section>
+<section class="panel table-wrap"><table><thead><tr><th>Time</th><th>Record</th><th>Visit type</th><th>Channel</th><th>Status</th></tr></thead><tbody>
+@foreach (var appointment in Model.Appointments.OrderBy(item => item.ScheduledAt))
+{
+    Model.Patients.TryGetValue(appointment.PatientId, out var patient);
+    <tr><td><strong>@appointment.ScheduledAt.ToString("dd MMM")</strong><span>@appointment.ScheduledAt.ToString("HH:mm") UTC</span></td><td><a asp-page="Details" asp-route-id="@appointment.Id" asp-route-clinicId="@appointment.ClinicId">@(patient?.DisplayAlias ?? appointment.PatientId)</a></td><td>@appointment.VisitType</td><td>@appointment.Channel</td><td><span class="status status-@appointment.Status.ToLowerInvariant().Replace(" ", "-")">@appointment.Status</span></td></tr>
+}
+</tbody></table></section>

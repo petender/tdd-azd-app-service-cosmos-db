@@ -1,0 +1,57 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - CareFlow Demo</title>
+    <script type="importmap"></script>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/HealthcareOperations.Web.styles.css" asp-append-version="true" />
+</head>
+<body>
+    <header>
+        <nav class="navbar navbar-expand-lg">
+            <div class="container-fluid shell">
+                <a class="navbar-brand" asp-page="/Index">
+                    <span class="brand-mark" aria-hidden="true">CF</span>
+                    <span>CareFlow <small>Healthcare operations demo</small></span>
+                </a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target=".navbar-collapse" aria-controls="navbarSupportedContent"
+                        aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="navbar-collapse collapse">
+                    <ul class="navbar-nav ms-auto">
+                        <li class="nav-item"><a class="nav-link" asp-page="/Index">Command center</a></li>
+                        <li class="nav-item"><a class="nav-link" asp-page="/Patients/Index">Care roster</a></li>
+                        <li class="nav-item"><a class="nav-link" asp-page="/Doctors/Index">Clinicians</a></li>
+                        <li class="nav-item"><a class="nav-link" asp-page="/Appointments/Index">Appointments</a></li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+    <div class="synthetic-ribbon" role="note">
+        <div class="shell">Synthetic training data only <span>Not for clinical decisions or real patient information</span></div>
+    </div>
+    <div class="container-fluid shell">
+        <main role="main">
+            @RenderBody()
+        </main>
+    </div>
+
+    <footer class="footer">
+        <div class="container-fluid shell footer-inner">
+            <span>CareFlow operations console</span>
+            <span>Fictional clinics and records</span>
+        </div>
+    </footer>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

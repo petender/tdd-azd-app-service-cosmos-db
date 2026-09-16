@@ -1,0 +1,12 @@
+[
+  { "id": "doctor-north-01", "clinicId": "clinic-north", "documentType": "doctor", "isSynthetic": true, "DisplayName": "Dr. Amara Vale", "Specialty": "Cardiology", "CareTeam": "North Heart Team", "Availability": "Available" },
+  { "id": "doctor-north-02", "clinicId": "clinic-north", "documentType": "doctor", "isSynthetic": true, "DisplayName": "Dr. Elias Rowan", "Specialty": "Endocrinology", "CareTeam": "Metabolic Care", "Availability": "In clinic" },
+  { "id": "doctor-north-03", "clinicId": "clinic-north", "documentType": "doctor", "isSynthetic": true, "DisplayName": "Dr. Mira Solberg", "Specialty": "General Medicine", "CareTeam": "Integrated Care", "Availability": "Rounds" },
+  { "id": "doctor-north-04", "clinicId": "clinic-north", "documentType": "doctor", "isSynthetic": true, "DisplayName": "Dr. Theo Linden", "Specialty": "Respiratory Medicine", "CareTeam": "Breathing Well", "Availability": "Available" },
+  { "id": "doctor-harbor-01", "clinicId": "clinic-harbor", "documentType": "doctor", "isSynthetic": true, "DisplayName": "Dr. Noor Halden", "Specialty": "Neurology", "CareTeam": "Harbor Neuro", "Availability": "In clinic" },
+  { "id": "doctor-harbor-02", "clinicId": "clinic-harbor", "documentType": "doctor", "isSynthetic": true, "DisplayName": "Dr. Owen Kestrel", "Specialty": "General Medicine", "CareTeam": "Community Care", "Availability": "Available" },
+  { "id": "doctor-harbor-03", "clinicId": "clinic-harbor", "documentType": "doctor", "isSynthetic": true, "DisplayName": "Dr. Lina Frost", "Specialty": "Dermatology", "CareTeam": "Skin Health", "Availability": "Remote" },
+  { "id": "doctor-garden-01", "clinicId": "clinic-garden", "documentType": "doctor", "isSynthetic": true, "DisplayName": "Dr. Soren Bright", "Specialty": "Geriatric Medicine", "CareTeam": "Healthy Ageing", "Availability": "Rounds" },
+  { "id": "doctor-garden-02", "clinicId": "clinic-garden", "documentType": "doctor", "isSynthetic": true, "DisplayName": "Dr. Imani Reed", "Specialty": "Cardiology", "CareTeam": "Garden Heart Team", "Availability": "Available" },
+  { "id": "doctor-garden-03", "clinicId": "clinic-garden", "documentType": "doctor", "isSynthetic": true, "DisplayName": "Dr. Ada Nyberg", "Specialty": "General Medicine", "CareTeam": "Integrated Care", "Availability": "In clinic" }
+]

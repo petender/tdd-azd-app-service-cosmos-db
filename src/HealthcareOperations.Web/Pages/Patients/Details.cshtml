@@ -1,0 +1,6 @@
+@page
+@model HealthcareOperations.Web.Pages.Patients.DetailsModel
+@{ ViewData["Title"] = Model.Patient.DisplayAlias; }
+<a class="back-link" asp-page="Index" asp-route-clinicId="@Model.Patient.ClinicId">← Care roster</a>
+<section class="page-heading detail-heading"><div><p class="eyebrow">Synthetic care record</p><h1>@Model.Patient.DisplayAlias</h1><p class="subtitle">Coordination metadata only · @Model.Patient.Id</p></div><span class="status status-@Model.Patient.Status.ToLowerInvariant().Replace(" ", "-")">@Model.Patient.Status</span></section>
+<dl class="detail-grid"><div><dt>Age band</dt><dd>@Model.Patient.AgeBand</dd></div><div><dt>Care pathway</dt><dd>@Model.Patient.CarePathway</dd></div><div><dt>Assigned clinician</dt><dd>@(Model.Doctor?.DisplayName ?? "Care team")</dd></div><div><dt>Next review</dt><dd>@Model.Patient.NextReviewDate.ToString("dd MMM yyyy")</dd></div><div><dt>Clinic partition</dt><dd>@Model.Patient.ClinicId</dd></div><div><dt>Data classification</dt><dd>Synthetic, non-PHI</dd></div></dl>
