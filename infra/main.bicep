@@ -16,7 +16,7 @@ param projectName string = 'app-service-cosmos-db'
 @description('Owner applied to all resources for operational accountability.')
 param owner string
 
-@description('Object ID of the signed-in azd user for deployment-time data access.')
+@description('Optional object ID of the signed-in azd user for deployment-time data access.')
 param principalId string
 
 @description('Infrastructure phase to deploy.')
@@ -45,7 +45,7 @@ param logAnalyticsDailyQuotaGb string = '0.25'
 @minValue(1000)
 param cosmosAutoscaleMaxThroughput int = 1000
 
-@description('Client ID of the single-tenant Microsoft Entra application used by App Service authentication.')
+@description('Client ID of the single-tenant Microsoft Entra application used by App Service authentication. The nil GUID fallback is for validation only and leaves authentication fail-closed.')
 param entraClientId string
 
 @description('Number of workers in the App Service plan. Production zone redundancy requires at least two workers.')
@@ -243,13 +243,15 @@ module keyVault 'br/public:avm/res/key-vault/vault:0.14.2' = if (phase == 'all' 
         ]
       }
     ]
-    roleAssignments: [
-      {
-        principalId: principalId
-        principalType: 'User'
-        roleDefinitionIdOrName: 'Key Vault Administrator'
-      }
-    ]
+    roleAssignments: !empty(principalId)
+      ? [
+          {
+            principalId: principalId
+            principalType: 'User'
+            roleDefinitionIdOrName: 'Key Vault Administrator'
+          }
+        ]
+      : []
     tags: tags
   }
   dependsOn: [
@@ -293,14 +295,16 @@ module cosmosDatabaseAccount 'br/public:avm/res/document-db/database-account:0.2
         ]
       }
     ]
-    sqlRoleAssignments: [
-      {
-        name: guid(cosmosAccountName, principalId, 'deployer-data-contributor')
-        principalId: principalId
-        roleDefinitionId: '00000000-0000-0000-0000-000000000002'
-        scope: '${cosmosAccountResourceId}/dbs/healthcare/colls/healthcare'
-      }
-    ]
+    sqlRoleAssignments: !empty(principalId)
+      ? [
+          {
+            name: guid(cosmosAccountName, principalId, 'deployer-data-contributor')
+            principalId: principalId
+            roleDefinitionId: '00000000-0000-0000-0000-000000000002'
+            scope: '${cosmosAccountResourceId}/dbs/healthcare/colls/healthcare'
+          }
+        ]
+      : []
     privateEndpoints: [
       {
         name: 'pep-${cosmosAccountName}'
